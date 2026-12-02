@@ -1,6 +1,6 @@
 {
   "$schema": "./spec.schema.json",
-  "version": "0.9.11",
+  "version": "0.9.12",
   "service": {
     "name": "ai-portfolio",
     "owner": "yoonsoo",
@@ -1369,6 +1369,19 @@
         "tests/e2e/chat.e2e.ts"
       ],
       "dependencies": []
+    },
+    {
+      "id": "FEAT-046",
+      "name": "마지막 업데이트 날짜 = 런타임 S3 corpus generatedAt (Lambda 갱신 시점, 커밋 데이터 아님) — 레이아웃 10분 ISR (ADR-040)",
+      "status": "done",
+      "priority": "P2",
+      "tests": [
+        "specs/last-updated.spec.ts"
+      ],
+      "dependencies": [
+        "FEAT-020",
+        "FEAT-038"
+      ]
     }
   ],
   "testScenarios": [
@@ -2085,6 +2098,13 @@
       "title": "대화 후 다른 메뉴 이동 → 뒤로가기 시 채팅 이력 유지",
       "file": "tests/e2e/chat.e2e.ts",
       "anchor": "TS-105"
+    },
+    {
+      "id": "TS-106",
+      "feature": "FEAT-046",
+      "title": "마지막 업데이트 — S3 corpus generatedAt 기준 (장애 시 커밋 데이터 폴백)",
+      "file": "specs/last-updated.spec.ts",
+      "anchor": "TS-106"
     }
   ]
 }

@@ -448,6 +448,12 @@
 - **Then**: 푸터에 "마지막 업데이트: 2026-05-06" (KST)
 - **파일**: `specs/footer.spec.tsx`
 
+### TS-106 마지막 업데이트 — 런타임 corpus 기준
+- **Given**: S3 corpus.json `generatedAt = 2026-11-26T13:53:45+09:00` (커밋 데이터는 더 과거)
+- **When**: `getLastUpdatedKst()` (루트 레이아웃, 10분 ISR)
+- **Then**: "2026-11-26" (KST). S3 장애 시 커밋 데이터 generatedAt, 해석 불가 시 undefined → "—"
+- **파일**: `specs/last-updated.spec.ts:TS-106`
+
 ### TS-68 Lighthouse Performance/A11y/Best Practices/SEO
 - **Threshold**: 90/95/95/95
 - **파일**: `.lighthouserc.json` (gate 값은 `specs/lhci-config.spec.ts` 로 고정) + `.github/workflows/lhci.yml` (PR 마다 실행)

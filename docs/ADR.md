@@ -548,3 +548,19 @@ lhci.yml 이 `if: false`, axe 테스트는 docs 에만 언급되고 미구현. �
 **후속 (PR #105 CI 실측)**: GitHub 공유 러너(2코어)의 모바일 스로틀 측정에서 performance 가
 0.59 까지 출렁임(로컬 96) — LHCI 의 알려진 러너 변동성. performance 만 warn 으로 강등
 (리포트는 유지, 머지 차단 없음), a11y/bp/seo 0.95 error gate 는 유지.
+
+## ADR-040: 마지막 업데이트 날짜 = 런타임 corpus generatedAt + 레이아웃 10분 ISR
+
+**배경**: 푸터·사이드시트 "마지막 업데이트"가 빌드 시점의 커밋 데이터
+(`portfolio.fallback.json`) generatedAt 을 썼다. ADR-037 이후 챗봇 답변은 Lambda 가 갱신하는
+S3 corpus 를 읽으므로, 노션 수정이 답변에는 반영돼도 날짜는 다음 커밋·재배포 전까지 옛 값으로
+남았다 (실측: 답변은 2026-11-26 내용, 화면은 2026-09-01).
+
+**결정**: `lib/last-updated.ts` 가 챗봇과 같은 `loadRuntimeCorpus()`(10분 TTL, 장애 시 커밋
+데이터 폴백)의 generatedAt 을 KST 날짜로 반환. 루트 레이아웃을 async 로 바꾸고
+`revalidate = 600` — 정적 페이지(force-static)는 유지하되 10분마다 백그라운드 재생성(ISR).
+
+**대안 기각**: 클라이언트에서 `/api/*` 로 날짜 조회(레이아웃 깜빡임 + 요청 1회 추가),
+force-dynamic(정적 페이지 이점 상실, 매 요청 S3 의존).
+
+**한계**: About/Experience 본문은 여전히 커밋 데이터 기반 — 날짜가 본문보다 앞설 수 있다.
