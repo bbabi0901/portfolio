@@ -21,7 +21,10 @@ describe("chat-history (TS-105)", () => {
   });
 
   it("빈 messages 저장 → 키 제거", () => {
-    saveChatHistory({ messages: [{ id: "u1", role: "user", parts: [] }], citationsById: {} } as never);
+    saveChatHistory({
+      messages: [{ id: "u1", role: "user", parts: [] }],
+      citationsById: {},
+    } as never);
     saveChatHistory({ messages: [], citationsById: {} });
     expect(sessionStorage.getItem("portfolio.chat")).toBeNull();
   });
