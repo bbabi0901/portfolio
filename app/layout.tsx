@@ -3,26 +3,11 @@ import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { LayoutClient } from "@/components/layout/LayoutClient";
 import { JsonLdPerson } from "@/components/seo/JsonLdPerson";
-import { loadPortfolio } from "@/lib/portfolio-data";
+import { getLastUpdatedKst } from "@/lib/last-updated";
 import "./globals.css";
 
-const KST_DATE_FORMAT = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Seoul",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-
-function getLastUpdatedKst(): string | undefined {
-  try {
-    const data = loadPortfolio();
-    const date = new Date(data.generatedAt);
-    if (Number.isNaN(date.getTime())) return undefined;
-    return KST_DATE_FORMAT.format(date);
-  } catch {
-    return undefined;
-  }
-}
+// 마지막 업데이트 날짜를 런타임 corpus 갱신(Lambda)에 맞춰 10분마다 재생성 (ADR-040)
+export const revalidate = 600;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -70,8 +55,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const lastUpdated = getLastUpdatedKst();
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lastUpdated = await getLastUpdatedKst();
   const socials = {
     github: "https://github.com/YoonsooKim9",
     email: "mailto:bbabi0901@gmail.com",
