@@ -52,14 +52,18 @@ export class PortfolioAccessStack extends cdk.Stack {
         actions: ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
         resources: [
           // 교차 리전 inference profile 이 임의 APAC 리전으로 라우팅하므로 리전은 와일드카드,
-          // 모델 패밀리는 사용 대상으로 한정 (최소 권한)
+          // 모델은 lib/models.ts BEDROCK_MODEL_ID + Titan 임베딩으로 한정 (최소 권한).
+          // 모델을 추가하면 여기에도 추가해야 한다.
           "arn:aws:bedrock:*::foundation-model/amazon.titan-embed-text-v2:0",
           "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0",
           "arn:aws:bedrock:*::foundation-model/amazon.nova-micro-v1:0",
-          "arn:aws:bedrock:*::foundation-model/anthropic.claude-*",
-          `arn:aws:bedrock:${this.region}:${this.account}:inference-profile/apac.*`,
+          "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+          // global 프로필의 라우팅 대상에는 리전이 빈 ARN 도 포함된다
+          "arn:aws:bedrock:::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+          `arn:aws:bedrock:${this.region}:${this.account}:inference-profile/apac.amazon.nova-lite-v1:0`,
+          `arn:aws:bedrock:${this.region}:${this.account}:inference-profile/apac.amazon.nova-micro-v1:0`,
           // Haiku 4.5 는 apac 프로필이 없어 global 프로필 사용 (라우팅 리전이 가변이라 리전 와일드카드)
-          `arn:aws:bedrock:*:${this.account}:inference-profile/global.*`,
+          `arn:aws:bedrock:*:${this.account}:inference-profile/global.anthropic.claude-haiku-4-5-20251001-v1:0`,
         ],
       }),
     );
