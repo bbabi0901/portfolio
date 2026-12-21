@@ -39,7 +39,11 @@ export function parseBulletGroups(lines: string[]): string[][] {
     }
 
     if (trimmed.startsWith("- ")) {
-      const text = trimmed.slice(2).trim();
+      // [라벨](URL) → 라벨. 타임라인은 불릿을 평문으로 그려서 URL이 그대로 보이고 모바일 폭을 넘긴다 (EC-55)
+      const text = trimmed
+        .slice(2)
+        .trim()
+        .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
       if (SKIP_PREFIXES.some((p) => text.startsWith(p))) continue;
       // Stop when we hit tech-stack category lines (e.g. "코어 - TypeScript")
       if (/^[가-힣\w\s]+ - [A-Z]/.test(text) && current.length === 0) break;
