@@ -10,7 +10,7 @@
     "timezone": "Asia/Seoul"
   },
   "greeting": {
-    "message": "안녕하세요! 저는 프론트엔드 개발자 **김윤수**입니다.\n\n만나서 반가워요 — 제 커리어·프로젝트·기술에 대해 무엇이든 물어봐 주세요.\n\n어떤 게 궁금하신가요?",
+    "message": "안녕하세요! 저는 프로덕트 엔지니어 **김윤수**입니다.\n\n만나서 반가워요 — 제 커리어·프로젝트·기술에 대해 무엇이든 물어봐 주세요.\n\n어떤 게 궁금하신가요?",
     "typingDelayMs": 600,
     "wordIntervalMs": [
       30,
@@ -71,7 +71,7 @@
       "name": "landing",
       "type": "ssg",
       "title": "김윤수 — AI Portfolio",
-      "description": "프론트엔드 개발자 김윤수의 대화형 포트폴리오. 무엇이든 물어보세요.",
+      "description": "프로덕트 엔지니어 김윤수의 대화형 포트폴리오. 무엇이든 물어보세요.",
       "ogImage": "/opengraph-image"
     },
     {
@@ -87,7 +87,7 @@
       "name": "about",
       "type": "ssg",
       "title": "자기소개",
-      "description": "프론트엔드 개발자 김윤수의 가치관, 성격, 취미.",
+      "description": "프로덕트 엔지니어 김윤수의 가치관, 성격, 취미.",
       "ogImage": "/opengraph-image"
     },
     {

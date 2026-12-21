@@ -31,7 +31,7 @@ function setReducedMotion(matches: boolean) {
 function renderHero() {
   return render(
     <LandingHero
-      headline="안녕하세요, 프론트엔드 개발자 김윤수입니다."
+      headline="안녕하세요, 프로덕트 엔지니어 김윤수입니다."
       subline="궁금한 건 무엇이든 물어보세요."
       chips={CHIPS}
       imageUrl={null}
@@ -48,7 +48,7 @@ describe("LandingHero (FEAT-034 / TS-81)", () => {
   it("reduced-motion → 인사말 즉시 전체 표시", () => {
     renderHero();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "안녕하세요, 프론트엔드 개발자 김윤수입니다.",
+      "안녕하세요, 프로덕트 엔지니어 김윤수입니다.",
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "궁금한 건 무엇이든 물어보세요.",

@@ -8,6 +8,6 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   return ogCard({
     title: "자기소개",
-    subtitle: "프론트엔드 개발자 김윤수의 가치관, 성격, 취미",
+    subtitle: "프로덕트 엔지니어 김윤수의 가치관, 성격, 취미",
   });
 }

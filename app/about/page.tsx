@@ -10,7 +10,7 @@ const CAREER_HEADING = "커리어";
 
 export const metadata: Metadata = {
   title: "자기소개",
-  description: "프론트엔드 개발자 김윤수의 가치관, 성격, 취미.",
+  description: "프로덕트 엔지니어 김윤수의 가치관, 성격, 취미.",
   alternates: { canonical: "/about" },
 };
 

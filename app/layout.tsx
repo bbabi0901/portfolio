@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: "김윤수 — AI Portfolio",
     template: "%s | 김윤수",
   },
-  description: "프론트엔드 개발자 김윤수에게 직접 물어보세요. 노션 기록 기반의 대화형 포트폴리오.",
+  description: "프로덕트 엔지니어 김윤수에게 직접 물어보세요. 노션 기록 기반의 대화형 포트폴리오.",
   applicationName: "김윤수 AI Portfolio",
   authors: [{ name: "김윤수", url: "https://github.com/YoonsooKim9" }],
   creator: "김윤수",
@@ -44,12 +44,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "김윤수 — AI Portfolio",
     title: "김윤수 — AI Portfolio",
-    description: "프론트엔드 개발자 김윤수에게 직접 물어보세요.",
+    description: "프로덕트 엔지니어 김윤수에게 직접 물어보세요.",
   },
   twitter: {
     card: "summary_large_image",
     title: "김윤수 — AI Portfolio",
-    description: "프론트엔드 개발자 김윤수에게 직접 물어보세요.",
+    description: "프로덕트 엔지니어 김윤수에게 직접 물어보세요.",
   },
   robots: {
     index: true,
