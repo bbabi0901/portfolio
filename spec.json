@@ -1,6 +1,6 @@
 {
   "$schema": "./spec.schema.json",
-  "version": "0.9.11",
+  "version": "0.9.12",
   "service": {
     "name": "ai-portfolio",
     "owner": "yoonsoo",
@@ -249,15 +249,16 @@
       "category": "intro",
       "text": "김윤수 어떤 개발자예요?",
       "expectedSourceTitles": [
-        "김윤수 이력서"
+        "이력서"
       ]
     },
     {
       "id": "Q-002",
       "category": "intro",
-      "text": "커리어 어떻게 시작했어요?",
+      "text": "프로덕트 엔지니어로 어떻게 일해요?",
       "expectedSourceTitles": [
-        "김윤수 이력서"
+        "이력서",
+        "자기소개"
       ]
     },
     {
@@ -265,8 +266,9 @@
       "category": "recent",
       "text": "최근 1년에 한 일이 뭐예요?",
       "expectedSourceTitles": [
-        "Micro-Frontend Architecture 마이그레이션 TF",
-        "밈코인 통합 소셜 플랫폼"
+        "커머스 상품 분석 크롬 확장 (store-ai-analyzer)",
+        "사내 CI 러너",
+        "사내 디자인 시스템 (wonjd-design-system)"
       ]
     },
     {
@@ -275,7 +277,7 @@
       "text": "가장 도전적이었던 작업은요?",
       "expectedSourceTitles": [
         "Micro-Frontend Architecture 마이그레이션 TF",
-        "Next.js 14 → 15 마이그레이션 & Turbopack 도입"
+        "사내 CI 러너"
       ]
     },
     {
@@ -288,75 +290,16 @@
     },
     {
       "id": "Q-006",
-      "category": "architecture",
-      "text": "대규모 프론트엔드 구조를 어떻게 설계했어요?",
+      "category": "realtime",
+      "text": "실시간 기능은 어떻게 만들었어요?",
       "expectedSourceTitles": [
         "밈코인 통합 소셜 플랫폼"
-      ]
-    },
-    {
-      "id": "Q-007",
-      "category": "performance",
-      "text": "빌드·번들 성능을 어떻게 개선했어요?",
-      "expectedSourceTitles": [
-        "Next.js 14 → 15 마이그레이션 & Turbopack 도입"
       ]
     },
     {
       "id": "Q-008",
       "category": "performance",
       "text": "렌더링 성능 최적화 경험이 있어요?",
-      "expectedSourceTitles": [
-        "밈코인 통합 소셜 플랫폼"
-      ]
-    },
-    {
-      "id": "Q-009",
-      "category": "web3",
-      "text": "어떤 Web3 프로젝트를 해봤어요?",
-      "expectedSourceTitles": [
-        "블록체인 토큰 런치패드 플랫폼",
-        "인터체인 NFT 전송 및 마켓플레이스 사이트"
-      ]
-    },
-    {
-      "id": "Q-010",
-      "category": "web3",
-      "text": "스마트 컨트랙트 직접 짜본 적 있어요?",
-      "expectedSourceTitles": [
-        "블록체인 토큰 런치패드 플랫폼"
-      ]
-    },
-    {
-      "id": "Q-011",
-      "category": "realtime",
-      "text": "DM 시스템은 어떻게 만들었어요?",
-      "expectedSourceTitles": [
-        "Direct Message 시스템",
-        "낙관적 업데이트 + 메시지 캐시 정합성"
-      ]
-    },
-    {
-      "id": "Q-012",
-      "category": "realtime",
-      "text": "실시간 통신은 어떻게 구현했어요?",
-      "expectedSourceTitles": [
-        "밈코인 통합 소셜 플랫폼"
-      ]
-    },
-    {
-      "id": "Q-013",
-      "category": "pwa",
-      "text": "웹 푸시 알림은 어떻게 구현했어요?",
-      "expectedSourceTitles": [
-        "PWA 적용",
-        "밈코인 통합 소셜 플랫폼"
-      ]
-    },
-    {
-      "id": "Q-014",
-      "category": "pwa",
-      "text": "하이브리드 앱(웹뷰) 환경에서 작업한 경험은요?",
       "expectedSourceTitles": [
         "밈코인 통합 소셜 플랫폼"
       ]
@@ -372,9 +315,10 @@
     {
       "id": "Q-016",
       "category": "team",
-      "text": "팀 온보딩이나 길드 활동 한 적 있어요?",
+      "text": "팀 표준이나 개발 방식을 정해 본 적 있어요?",
       "expectedSourceTitles": [
-        "김윤수 이력서"
+        "이력서",
+        "자기소개"
       ]
     },
     {
@@ -382,7 +326,7 @@
       "category": "stack",
       "text": "자주 쓰는 기술 스택은요?",
       "expectedSourceTitles": [
-        "김윤수 이력서"
+        "이력서"
       ]
     },
     {
@@ -390,25 +334,13 @@
       "category": "contact",
       "text": "어떻게 연락하면 돼요?",
       "expectedSourceTitles": [
-        "김윤수 이력서"
+        "이력서"
       ]
     },
     {
       "id": "Q-019",
       "category": "personal",
       "text": "취미가 어떻게 되세요?",
-      "expectedSourceTitles": []
-    },
-    {
-      "id": "Q-020",
-      "category": "personal",
-      "text": "요즘 어떤 거에 관심 있어요?",
-      "expectedSourceTitles": []
-    },
-    {
-      "id": "Q-021",
-      "category": "personal",
-      "text": "어떤 성격이에요?",
       "expectedSourceTitles": []
     },
     {
@@ -421,11 +353,29 @@
       ]
     },
     {
-      "id": "Q-023",
+      "id": "Q-024",
       "category": "recent",
-      "text": "요즘 무엇에 관심 있어요?",
+      "text": "지금 회사에서 어떤 일을 해요?",
       "expectedSourceTitles": [
-        "자기소개"
+        "이력서",
+        "커머스 상품 분석 크롬 확장 (store-ai-analyzer)"
+      ]
+    },
+    {
+      "id": "Q-025",
+      "category": "mobile",
+      "text": "모바일 앱도 만들어 봤어요?",
+      "expectedSourceTitles": [
+        "풀로그 — 반려식물 케어 앱"
+      ]
+    },
+    {
+      "id": "Q-026",
+      "category": "ai",
+      "text": "AI 에이전트로 어떻게 개발해요?",
+      "expectedSourceTitles": [
+        "AI 개발 하네스 (개인 템플릿)",
+        "풀로그 — 반려식물 케어 앱"
       ]
     }
   ],
