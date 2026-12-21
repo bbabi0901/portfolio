@@ -10,7 +10,7 @@ RAG 스택 AWS 전환의 IaC. CDK(TypeScript) 독립 워크스페이스.
 | `PortfolioOpsStack` | us-east-1 (빌링 메트릭 고정) | SNS 알림 토픽 + 월 $5 billing alarm | 0 |
 | `PortfolioAccessStack` | ap-northeast-2 | Vercel OIDC provider + `portfolio-vercel-runtime` 역할 (Bedrock 최소 권한) | 0 |
 | `PortfolioDataStack` | ap-northeast-2 | S3 Vectors 버킷/인덱스(1024, cosine) + corpus 표준 S3 버킷 | 3 (예정) |
-| `PortfolioIngestStack` | ap-northeast-2 | Sync Lambda + EventBridge Scheduler(24h) + SSM SecureString + DLQ | 4 (예정) |
+| `PortfolioIngestStack` | ap-northeast-2 | Sync Lambda + EventBridge Scheduler(24h) + SSM SecureString | 4 (예정) |
 
 ## 최초 배포 절차 (1회)
 
