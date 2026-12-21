@@ -8,14 +8,14 @@ import { resolveProfileImageUrl } from "@/lib/profile-data";
 
 export const metadata: Metadata = {
   title: "김윤수 — AI Portfolio",
-  description: "프론트엔드 개발자 김윤수의 대화형 포트폴리오. 무엇이든 물어보세요.",
+  description: "프로덕트 엔지니어 김윤수의 대화형 포트폴리오. 무엇이든 물어보세요.",
   alternates: { canonical: "/" },
 };
 
 export const dynamic = "force-static";
 
 /** 랜딩 인사말 (타이핑 효과로 표시) */
-const HEADLINE = "안녕하세요, 프론트엔드 개발자 김윤수입니다.";
+const HEADLINE = "안녕하세요, 프로덕트 엔지니어 김윤수입니다.";
 const SUBLINE = "궁금한 건 무엇이든 물어보세요.";
 
 /** 랜딩 칩: 짧은 질문 위주 상위 4개 */
