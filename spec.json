@@ -364,7 +364,7 @@
     {
       "id": "Q-025",
       "category": "mobile",
-      "text": "모바일 앱도 만들어 봤어요?",
+      "text": "앱스토어에 출시한 앱이 있어요?",
       "expectedSourceTitles": [
         "풀로그 — 반려식물 케어 앱"
       ]
