@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 
 #### `/experience`
 - title: "커리어"
-- description: "디라티오, 체인아나토미, 반에프에서의 프로젝트 타임라인과 보유 스킬."
+- description: "원정대, 디라티오, 반에프에서의 프로젝트 타임라인과 보유 스킬."
 
 #### `/contact`
 - title: "연락하기"
@@ -121,8 +121,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   "name": "김윤수",
   "alternateName": "Yoonsoo Kim",
   "url": "https://yoonsoo.kirico.xyz",
-  "jobTitle": "Frontend Developer / Smart Contract Engineer",
-  "worksFor": { "@type": "Organization", "name": "디라티오" },
+  "jobTitle": "프로덕트 엔지니어",
+  "worksFor": { "@type": "Organization", "name": "원정대" },
   "alumniOf": [
     { "@type": "EducationalOrganization", "name": "고려대학교 신소재공학부" },
     { "@type": "EducationalOrganization", "name": "코드스테이츠 BEB 7기" }
