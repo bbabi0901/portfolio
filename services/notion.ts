@@ -196,6 +196,8 @@ function isNotFound(err: unknown): boolean {
   return false;
 }
 
+const RATE_LIMIT_MAX_ATTEMPTS = 6;
+
 class Service implements NotionService {
   private readonly token: string;
   private readonly mock: boolean;
@@ -294,11 +296,14 @@ class Service implements NotionService {
 
   private async requestWithRetry(url: string, init: RequestInit): Promise<Response> {
     let lastRes: Response | null = null;
-    for (let attempt = 0; attempt < 4; attempt++) {
+    for (let attempt = 0; attempt < RATE_LIMIT_MAX_ATTEMPTS; attempt++) {
       const res = await fetch(url, init);
       lastRes = res;
       if (res.status === 429) {
-        await sleep(this.backoffMs * 2 ** attempt);
+        // Notion 은 429 에 Retry-After(초)를 준다. 이 값보다 일찍 재시도하면 다시 429 라
+        // 헤더가 있으면 그만큼 기다리고, 없을 때만 지수 backoff 로 기다린다.
+        const retryAfterSec = Number(res.headers.get("retry-after"));
+        await sleep(retryAfterSec > 0 ? retryAfterSec * 1000 : this.backoffMs * 2 ** attempt);
         continue;
       }
       return res;

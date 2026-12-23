@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import path from "node:path";
 import { createNotionService } from "@/services/notion";
 
@@ -104,6 +104,45 @@ describe("NotionService", () => {
       const ref = await svc.getPageRef("any-page");
       expect(ref).not.toBeNull();
       expect(ref!.id).toBe("any-page");
+    });
+  });
+
+  describe("Notion 429 rate limit retry", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    });
+
+    const page = { id: "p1", last_edited_time: "2026-12-23T00:00:00.000Z", properties: {} };
+    const limited = (headers?: Record<string, string>) => new Response("{}", { status: 429, headers });
+    const ok = () => new Response(JSON.stringify(page), { status: 200 });
+
+    it("getPageRef succeeds after 5 consecutive 429 responses", async () => {
+      const fetchSpy = vi.spyOn(globalThis, "fetch");
+      for (let i = 0; i < 5; i++) fetchSpy.mockResolvedValueOnce(limited());
+      fetchSpy.mockResolvedValueOnce(ok());
+      const svc = createNotionService({ token: "fake", rateLimitBackoffMs: 0 });
+
+      const ref = await svc.getPageRef("p1");
+
+      expect(ref?.id).toBe("p1");
+      expect(fetchSpy).toHaveBeenCalledTimes(6);
+    });
+
+    it("waits for the Retry-After seconds before retrying", async () => {
+      vi.useFakeTimers();
+      const fetchSpy = vi.spyOn(globalThis, "fetch");
+      fetchSpy.mockResolvedValueOnce(limited({ "Retry-After": "3" }));
+      fetchSpy.mockResolvedValueOnce(ok());
+      const svc = createNotionService({ token: "fake", rateLimitBackoffMs: 0 });
+
+      const pending = svc.getPageRef("p1");
+      await vi.advanceTimersByTimeAsync(2999);
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+
+      expect((await pending)?.id).toBe("p1");
+      expect(fetchSpy).toHaveBeenCalledTimes(2);
     });
   });
 
