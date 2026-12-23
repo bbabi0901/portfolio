@@ -61,3 +61,58 @@ describe("expandSelfReferentialQuery (TS-94)", () => {
     expect(expanded.results[0]!.chunk.id).toBe("portfolio");
   });
 });
+
+// TS-106 (EC-56) — 인물 소개 질의 확장: "어떤 개발자예요?" 가 이력서 자기 소개 문단을 찾게
+describe("expandSelfReferentialQuery — 인물 소개 질의 (TS-106)", () => {
+  it.each([
+    "김윤수 어떤 개발자예요?",
+    "어떤 엔지니어인가요?",
+    "자기소개 해주세요",
+    "김윤수가 누구예요?",
+    "What kind of developer is he?",
+    "Who is Yoonsoo?",
+  ])("인물 소개 질의는 자기 소개 힌트가 붙는다: %s", (q) => {
+    const out = expandSelfReferentialQuery(q);
+    expect(out).toContain(q);
+    expect(out).toContain("자기 소개");
+  });
+
+  it.each(["누구와 협업했어요?", "어떤 프로젝트를 했어요?", "개발자 경험을 어떻게 개선했어요?"])(
+    "인물 소개가 아닌 질의는 불변: %s",
+    (q) => {
+      expect(expandSelfReferentialQuery(q)).toBe(q);
+    },
+  );
+
+  it("확장 질의로 retrieve 하면 이력서 자기 소개 청크가 1위다", () => {
+    const mk = (id: string, headingPath: string[], text: string): PortfolioChunk => ({
+      id,
+      sourcePageId: id,
+      sourceTitle: id,
+      sourceUrl: "https://notion.so/x",
+      category: "career",
+      headingPath,
+      text,
+      tokens: 30,
+      embedding: [],
+    });
+    const data: PortfolioServerData = {
+      version: "1",
+      generatedAt: "2026-12-23T00:00:00+09:00",
+      chunks: [
+        mk("contact", ["이름 : 김윤수"], "연락처와 이메일"),
+        mk("other", ["프로젝트 개요"], "동료 개발자가 김윤수의 커리어를 물어보면 어떤 답을 하는지"),
+        mk(
+          "about",
+          ["자기 소개 (About Me)"],
+          "문제를 직접 정의하고 운영까지 책임지는 5년차 프로덕트 엔지니어입니다.",
+        ),
+      ],
+      suggestedQuestions: [],
+      profile: { name: "김윤수", oneLiner: "x", contact: { email: "e@e.com" } },
+    };
+    const q = "김윤수 어떤 개발자예요?";
+    expect(retrieve(q, data, {}).results[0]!.chunk.id).not.toBe("about");
+    expect(retrieve(expandSelfReferentialQuery(q), data, {}).results[0]!.chunk.id).toBe("about");
+  });
+});

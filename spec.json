@@ -1,6 +1,6 @@
 {
   "$schema": "./spec.schema.json",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "service": {
     "name": "ai-portfolio",
     "owner": "yoonsoo",
@@ -826,6 +826,11 @@
       "id": "EC-55",
       "scenario": "이력서 불릿에 마크다운 링크 [라벨](URL)이 있을 때 — 타임라인이 불릿을 평문으로 그려 긴 URL이 그대로 노출되고 모바일에서 가로 오버플로우 발생 (TS-42 실패로 발견)",
       "behavior": "parseBulletGroups 가 불릿의 [라벨](URL)을 라벨만 남긴다. 타임라인과 /about 경력이 같은 파서를 거친다"
+    },
+    {
+      "id": "EC-56",
+      "scenario": "인물 소개 질의 (\"어떤 개발자예요?/자기소개/누구예요/who is\") — 이력서 자기 소개 문단에 \"개발자\"가 없고 질의 토큰이 \"어떤\"·\"김윤수\"뿐이라 무관한 프로젝트 청크가 대신 검색됨",
+      "behavior": "검색 질의에만 \"자기 소개 About Me 엔지니어\" 힌트를 확장(LLM 에 전달되는 사용자 메시지는 불변) — 이력서 자기 소개 청크가 우선 매칭"
     }
   ],
   "features": [
@@ -2040,6 +2045,13 @@
       "title": "대화 후 다른 메뉴 이동 → 뒤로가기 시 채팅 이력 유지",
       "file": "tests/e2e/chat.e2e.ts",
       "anchor": "TS-105"
+    },
+    {
+      "id": "TS-106",
+      "feature": "FEAT-037",
+      "title": "인물 소개 질의 확장 — \"어떤 개발자예요?\" 검색 질의에 자기 소개 힌트 부여 (EC-56), 그 외 질의는 불변",
+      "file": "specs/query-expansion.spec.ts",
+      "anchor": "TS-106"
     }
   ]
 }

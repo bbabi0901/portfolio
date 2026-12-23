@@ -304,6 +304,12 @@
 - **Then**: 이전 질문·답변(출처 포함)이 그대로 복원. 탭 단위(sessionStorage) 보관, "새 대화" 시 삭제
 - **파일**: `tests/e2e/chat.e2e.ts:TS-105`, `specs/chat-history.spec.ts`, `specs/components/chat-root.spec.tsx:TS-105`
 
+### TS-106 인물 소개 질의 확장 (EC-56)
+- **Given**: "김윤수 어떤 개발자예요?" 같은 인물 소개 질의
+- **When**: `expandSelfReferentialQuery(query)` 후 `retrieve`
+- **Then**: 검색 질의에 "자기 소개" 힌트가 붙고 이력서 자기 소개 청크가 1위. 인물 소개가 아닌 질의는 불변
+- **파일**: `specs/query-expansion.spec.ts:TS-106`
+
 ### ~~TS-41 외부 링크 → 노션 새 탭~~ (폐기 — 2026-07 이력서 단일 소스 개편으로 타임라인의 노션 링크 제거)
 
 ### TS-42 모바일 horizontal / 데스크톱 vertical sticky
