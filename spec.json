@@ -1,6 +1,6 @@
 {
   "$schema": "./spec.schema.json",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "service": {
     "name": "ai-portfolio",
     "owner": "yoonsoo",
@@ -826,6 +826,11 @@
       "id": "EC-55",
       "scenario": "이력서 불릿에 마크다운 링크 [라벨](URL)이 있을 때 — 타임라인이 불릿을 평문으로 그려 긴 URL이 그대로 노출되고 모바일에서 가로 오버플로우 발생 (TS-42 실패로 발견)",
       "behavior": "parseBulletGroups 가 불릿의 [라벨](URL)을 라벨만 남긴다. 타임라인과 /about 경력이 같은 파서를 거친다"
+    },
+    {
+      "id": "EC-56",
+      "scenario": "노션 동기화 중 Notion API 가 429 를 연속으로 돌려줄 때 — 재시도 4회·최대 3.75초 대기로는 부족해 Sync Lambda 가 'getPageRef ... failed: 429' 로 실패하고 CloudWatch 알람 발생 (2026-12-23)",
+      "behavior": "services/notion.ts requestWithRetry 가 429 응답의 Retry-After(초)만큼 기다린 뒤 재시도하고, 헤더가 없으면 지수 backoff 로 기다린다. 요청당 최대 6회 시도 (specs/notion-service.spec.ts)"
     }
   ],
   "features": [
