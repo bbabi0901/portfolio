@@ -114,7 +114,8 @@ describe("NotionService", () => {
     });
 
     const page = { id: "p1", last_edited_time: "2026-12-23T00:00:00.000Z", properties: {} };
-    const limited = (headers?: Record<string, string>) => new Response("{}", { status: 429, headers });
+    const limited = (headers?: Record<string, string>) =>
+      new Response("{}", { status: 429, headers });
     const ok = () => new Response(JSON.stringify(page), { status: 200 });
 
     it("getPageRef succeeds after 5 consecutive 429 responses", async () => {
